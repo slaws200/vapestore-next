@@ -36,7 +36,7 @@ export default function BottomNavigation() {
   return (
     isProductCard && (
       <div
-        className={`fixed bottom-0 left-0 right-0 bg-surface shadow-lg border-t border-border px-2 py-2 ${
+        className={`fixed bottom-0 left-0 right-0 z-50 bg-surface shadow-lg border-t border-border px-2 py-2 ${
           !platform || platform === "web" || platform === "tdesktop"
             ? "pb-2"
             : "pb-8"

@@ -45,7 +45,7 @@ export default function RootLayout({
           {/* <ReactQueryDevtools initialIsOpen={false} /> */}
           <GlobalLoader />
           <Fog />
-          {children}
+          <div className="relative z-10">{children}</div>
           <BottomNavigation />
         </ReactQueryProvider>
       </body>
