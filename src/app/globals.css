@@ -50,7 +50,7 @@ body {
   overflow: hidden;
 }
 
-/* Realistic fog overlay — seamless 200% strip, no blend seams */
+/* Realistic fog overlay — seamless 200% strip */
 .fog {
   position: fixed;
   inset: 0;
@@ -73,14 +73,14 @@ body {
 
 .fog__layer--slow {
   background-image: url("/img/fog-1.webp");
-  opacity: 0.85;
-  animation: fogmove 28s linear infinite;
+  opacity: 0.75;
+  animation: fogmove 22s linear infinite;
 }
 
 .fog__layer--fast {
   background-image: url("/img/fog-2.webp");
-  opacity: 0.65;
-  animation: fogmove 16s linear infinite;
+  opacity: 0.55;
+  animation: fogmove 12s linear infinite;
 }
 
 @keyframes fogmove {
