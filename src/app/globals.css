@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --background: #efeef3;
-  --foreground: #efeef3;
+  --background: #0e1014;
+  --foreground: #eceef2;
+  --surface: #181b22;
+  --surface-muted: #22262f;
+  --border: #2c313c;
+  --muted: #9aa0ab;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #efeef3;
-    --foreground: #efeef3;
-  }
+html {
+  color-scheme: dark;
+  background: var(--background);
 }
 
 body {
-  background: var(--foreground);
+  background: var(--background);
   color: var(--foreground);
   font-family: Arial, var(--font-sans), sans-serif;
   font-size: 10px;
@@ -42,4 +48,72 @@ body {
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* Realistic fog overlay */
+.fog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 40;
+  mix-blend-mode: screen;
+  opacity: 0.45;
+}
+
+.fog::before,
+.fog::after,
+.fog div::before,
+.fog div::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat-x;
+}
+
+.fog div {
+  position: absolute;
+  inset: 0;
+}
+
+.fog div::before,
+.fog div::after {
+  left: 100%;
+}
+
+.fog::before,
+.fog div::before {
+  background-image: url("/img/fog-1.webp");
+  animation: fogmove 20s linear 0s infinite;
+}
+
+.fog::after,
+.fog div::after {
+  background-image: url("/img/fog-2.webp");
+  animation: fogmove 10s linear 0s infinite;
+}
+
+@keyframes fogmove {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fog::before,
+  .fog::after,
+  .fog div::before,
+  .fog div::after {
+    animation: none;
+  }
 }

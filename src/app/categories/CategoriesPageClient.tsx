@@ -20,7 +20,7 @@ export default function CategoriesPageClient() {
 
   return (
     <div className="p-4 pt-0 px-10 pb-20">
-      <h1 className="text-gray-900 text-lg font-bold mb-2">Все категории</h1>
+      <h1 className="text-foreground text-lg font-bold mb-2">Все категории</h1>
       <div className="grid grid-cols-2 gap-4">
         {allCategories.map((item: Category) => (
           <CategoryCard key={item.id} category={item} />

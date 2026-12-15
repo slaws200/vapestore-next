@@ -7,7 +7,7 @@ export default function ProductCard({ product }: { product: Product }) {
   if (!product) return <NotFound />;
   return (
     <div className={`h-full flex flex-col justify-between`}>
-      <div className="relative aspect-square bg-gray-100 rounded-md mb-1">
+      <div className="relative aspect-square bg-surface-muted rounded-md mb-1">
         <Image
           src={
             product.image.startsWith("http")
@@ -23,7 +23,7 @@ export default function ProductCard({ product }: { product: Product }) {
         />
       </div>
       <div className="flex flex-col h-full justify-between">
-        <h2 className="text-xs font-semibold text-gray-900 mb-1">
+        <h2 className="text-xs font-semibold text-foreground mb-1">
           {product.name}
         </h2>
         <div>

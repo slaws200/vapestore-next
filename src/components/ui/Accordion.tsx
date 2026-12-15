@@ -43,13 +43,13 @@ export default function Accordion() {
           <div key={index}>
             <button
               onClick={() => toggleSection(index)}
-              className="w-full flex justify-between items-center py-4 text-left font-medium text-gray-900"
+              className="w-full flex justify-between items-center py-4 text-left font-medium text-foreground"
             >
               {section.title}
               {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
             </button>
             {isOpen && (
-              <div className="pb-4 text-gray-600 text-sm">
+              <div className="pb-4 text-muted text-sm">
                 <p>{section.content}</p>
                 {section.listItems && (
                   <ul className="mt-1 list-disc list-inside space-y-1">

@@ -32,7 +32,7 @@ export default function ProductDetailCard({ product }: ProductDetailCardProps) {
           <button
             type="button"
             onClick={() => setIsEdit(!isEdit)}
-            className="px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-l-lg hover:bg-gray-100 hover:text-blue-700"
+            className="px-4 py-2 text-sm font-medium text-foreground bg-surface border border-border rounded-l-lg hover:bg-surface-muted hover:text-blue-700"
           >
             {isEdit ? "Выйти из редактирования" : "Режим редактирования"}
           </button>
@@ -78,7 +78,7 @@ export default function ProductDetailCard({ product }: ProductDetailCardProps) {
                 });
               }
             }}
-            className="px-4 py-2 text-sm font-medium text-red-500 bg-white border border-gray-200 rounded-r-lg hover:bg-gray-100 hover:text-blue-700"
+            className="px-4 py-2 text-sm font-medium text-red-500 bg-surface border border-border rounded-r-lg hover:bg-surface-muted hover:text-blue-700"
           >
             Удалить товар
           </button>

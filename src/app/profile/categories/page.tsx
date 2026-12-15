@@ -35,13 +35,13 @@ function ActiveSwitch({
       onClick={onToggle}
       className={[
         "w-20 h-10 rounded-full relative transition-colors duration-300 ease-in-out",
-        checked ? "bg-blue-500" : "bg-gray-300",
+        checked ? "bg-blue-500" : "bg-zinc-600",
         disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer",
       ].join(" ")}
     >
       <span
         className={[
-          "absolute top-0.5 left-0.5 w-9 h-9 bg-white rounded-full shadow-md transition-transform duration-300 ease-in-out",
+          "absolute top-0.5 left-0.5 w-9 h-9 bg-zinc-100 rounded-full shadow-md transition-transform duration-300 ease-in-out",
           checked ? "translate-x-10" : "translate-x-0",
         ].join(" ")}
       />
@@ -175,20 +175,20 @@ export default function CategoriesAdminPage() {
 
   return (
     <div className="flex flex-col gap-4 min-h-screen pb-20 bg-scroll overflow-y-auto">
-      <div className="text-gray-950 flex flex-col items-center justify-center relative px-4">
-        <div className="flex flex-col items-center text-lg w-full rounded-xl bg-white p-4 pt-7">
+      <div className="text-foreground flex flex-col items-center justify-center relative px-4">
+        <div className="flex flex-col items-center text-lg w-full rounded-xl bg-surface p-4 pt-7">
           <span className="font-bold">Категории</span>
-          <span className="font-light text-sm text-center text-gray-600 mt-2">
+          <span className="font-light text-sm text-center text-muted mt-2">
             Управляйте видимостью категорий (`active`) и добавляйте новые.
           </span>
         </div>
       </div>
 
       {!isAdmin ? (
-        <div className="text-gray-950 flex flex-col items-center justify-center relative px-4">
-          <div className="flex flex-col items-center text-lg w-full rounded-xl bg-white p-4 pt-7">
+        <div className="text-foreground flex flex-col items-center justify-center relative px-4">
+          <div className="flex flex-col items-center text-lg w-full rounded-xl bg-surface p-4 pt-7">
             <span className="font-bold">Нет доступа</span>
-            <span className="font-light text-sm text-center text-gray-600 mt-2">
+            <span className="font-light text-sm text-center text-muted mt-2">
               Вы не администратор.
             </span>
           </div>
@@ -196,27 +196,27 @@ export default function CategoriesAdminPage() {
       ) : (
         <>
           {/* Add category */}
-          <div className="text-gray-950 flex flex-col items-center justify-center relative px-4">
-            <div className="flex flex-col items-center text-lg w-full min-h-30 rounded-xl bg-white px-4 py-4">
+          <div className="text-foreground flex flex-col items-center justify-center relative px-4">
+            <div className="flex flex-col items-center text-lg w-full min-h-30 rounded-xl bg-surface px-4 py-4">
               <form
                 onSubmit={handleAddCategory}
                 className="flex flex-col gap-4 w-full"
               >
                 <div className="flex items-center justify-between gap-4">
                   <label className="flex flex-col gap-1 w-full">
-                    <span className="text-xs font-medium text-gray-900">
+                    <span className="text-xs font-medium text-foreground">
                       Имя категории
                     </span>
                     <input
                       value={newName}
                       onChange={(ev) => setNewName(ev.target.value)}
-                      className="border border-gray-300 p-2 w-full bg-white rounded-sm outline-none"
+                      className="border border-border p-2 w-full bg-surface rounded-sm outline-none"
                       placeholder="Например, pods"
                     />
                   </label>
 
                   <div className="flex flex-col items-end gap-2 min-w-[120px]">
-                    <span className="text-xs font-medium text-gray-900">
+                    <span className="text-xs font-medium text-foreground">
                       Статус активности
                     </span>
                     <ActiveSwitch
@@ -243,17 +243,17 @@ export default function CategoriesAdminPage() {
           </div>
 
           {/* Categories list */}
-          <div className="text-gray-950 flex flex-col items-center justify-center relative px-4">
-            <div className="flex flex-col items-center text-lg w-full min-h-30 rounded-xl bg-white px-4 py-4">
+          <div className="text-foreground flex flex-col items-center justify-center relative px-4">
+            <div className="flex flex-col items-center text-lg w-full min-h-30 rounded-xl bg-surface px-4 py-4">
               <div className="w-full flex items-center justify-between mb-3">
-                <span className="text-gray-900 font-bold text-sm">
+                <span className="text-foreground font-bold text-sm">
                   Все категории
                 </span>
                 {allCategories.length ? null : <Loader className="h-3 w-3" />}
               </div>
 
               {!allCategories.length ? (
-                <div className="text-sm text-gray-600 py-6">
+                <div className="text-sm text-muted py-6">
                   Категории не загружены.
                 </div>
               ) : (
@@ -265,13 +265,13 @@ export default function CategoriesAdminPage() {
                     return (
                       <div
                         key={cat.id}
-                        className="flex items-center justify-between gap-4 border border-gray-100 rounded-lg p-3"
+                        className="flex items-center justify-between gap-4 border border-border rounded-lg p-3"
                       >
                         <div className="flex flex-col gap-1 min-w-0">
-                          <span className="text-sm font-semibold text-gray-900 truncate">
+                          <span className="text-sm font-semibold text-foreground truncate">
                             {label}
                           </span>
-                          <span className="text-[11px] text-gray-500 truncate">
+                          <span className="text-[11px] text-muted truncate">
                             id: {cat.id}
                           </span>
                         </div>

@@ -70,7 +70,7 @@ export function OrderButton({
   ) : (
     <button
       onClick={handleOrder}
-      className={`px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 hover:text-blue-700 ${className}`}
+      className={`px-4 py-2 text-sm font-medium text-foreground bg-surface border border-border rounded-lg hover:bg-surface-muted hover:text-blue-700 ${className}`}
     >
       {"Заказать"}
     </button>

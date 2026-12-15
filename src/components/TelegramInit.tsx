@@ -26,6 +26,9 @@ export default function TelegramInit() {
     postEvent("web_app_setup_swipe_behavior", {
       allow_vertical_swipe: false,
     });
+
+    postEvent("web_app_set_header_color", { color: "#0e1014" });
+    postEvent("web_app_set_background_color", { color: "#0e1014" });
   }, []);
 
   return null;

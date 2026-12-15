@@ -35,9 +35,9 @@ export default function Select({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full flex justify-between items-center px-4 py-2 rounded-lg bg-white text-gray-700 hover:bg-gray-50"
+        className="w-full flex justify-between items-center px-4 py-2 rounded-lg bg-surface text-zinc-300 hover:bg-surface-muted"
       >
-        <span className="text-gray-500">
+        <span className="text-muted">
           {selected ? selected.label : placeholder}
         </span>
         <ChevronDown
@@ -51,18 +51,18 @@ export default function Select({
         onClick={() =>
           selected && router.push(`/createProduct/${selected.value}`)
         }
-        className="px-4 py-2 text-sm w-full font-medium text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 hover:text-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="px-4 py-2 text-sm w-full font-medium text-foreground bg-surface border border-border rounded-lg hover:bg-surface-muted hover:text-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {"Добавить товар"}
       </button>
 
       {isOpen && (
-        <ul className="absolute left-0 z-10 mt-1 w-full bg-white rounded-lg shadow-lg overflow-y-auto divide-y divide-gray-100">
+        <ul className="absolute left-0 z-10 mt-1 w-full bg-surface rounded-lg shadow-lg overflow-y-auto divide-y divide-border">
           {options.map((option) => (
             <li
               key={option.value}
               onClick={() => handleSelect(option)}
-              className="px-4 py-2 cursor-pointer hover:bg-gray-100"
+              className="px-4 py-2 cursor-pointer text-foreground hover:bg-surface-muted"
             >
               {option.label}
             </li>

@@ -121,13 +121,13 @@ export default function EditForm({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4 p-3 rounded-lg text-gray-900 text-xs"
+      className="flex flex-col gap-4 p-3 rounded-lg text-foreground text-xs"
     >
       <label>
         Название
         <input
           {...register("name", { required: "Обязательное поле" })}
-          className="border border-gray-300 p-2 w-full bg-white rounded-sm"
+          className="border border-border p-2 w-full bg-surface rounded-sm"
         />
         {errors.name && <p className="text-red-500">{errors.name.message}</p>}
       </label>
@@ -140,7 +140,7 @@ export default function EditForm({
             required: "Укажите цену",
             valueAsNumber: true,
           })}
-          className="border border-gray-300 p-2 w-full bg-white rounded-sm"
+          className="border border-border p-2 w-full bg-surface rounded-sm"
         />
         {errors.price && <p className="text-red-500">{errors.price.message}</p>}
       </label>
@@ -149,7 +149,7 @@ export default function EditForm({
         Описание
         <textarea
           {...register("description")}
-          className="border border-gray-300 p-2 w-full min-h-30 bg-white rounded-sm"
+          className="border border-border p-2 w-full min-h-30 bg-surface rounded-sm"
         />
       </label>
 
@@ -158,20 +158,20 @@ export default function EditForm({
         <input
           type="number"
           {...register("stock", { valueAsNumber: true })}
-          className="border border-gray-300 p-2 w-full bg-white rounded-sm"
+          className="border border-border p-2 w-full bg-surface rounded-sm"
         />
       </label>
 
       <label className="flex items-center gap-2 cursor-pointer select-none group">
         <input type="checkbox" {...register("available")} className="sr-only" />
-        <div className="w-11 h-6 bg-gray-300 rounded-full relative transition-colors duration-300 ease-in-out group-has-[:checked]:bg-blue-500">
+        <div className="w-11 h-6 bg-zinc-600 rounded-full relative transition-colors duration-300 ease-in-out group-has-[:checked]:bg-blue-500">
           <div
-            className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-md
+            className="absolute top-0.5 left-0.5 w-5 h-5 bg-zinc-100 rounded-full shadow-md
                  transition-transform duration-300 ease-in-out
                  group-has-[:checked]:translate-x-5"
           />
         </div>
-        <span className="text-gray-900">В наличии / Не в наличии</span>
+        <span className="text-foreground">В наличии / Не в наличии</span>
       </label>
 
       <label>
@@ -180,7 +180,7 @@ export default function EditForm({
           type="file"
           accept="image/*"
           {...register("image")}
-          className="border border-gray-300 p-2 w-full bg-white rounded-sm"
+          className="border border-border p-2 w-full bg-surface rounded-sm"
         />
         {product?.image && (
           <div className="mt-2">

@@ -2,6 +2,7 @@ import TelegramInit from "@/components/TelegramInit";
 import ReactQueryProvider from "@/lib/queryClient/ReactQueryProvider";
 // import { ReactQueryDevtools } from "@tanstack/react-query-devtools/production";
 import { GlobalLoader } from "@/components/GlobalLoader";
+import Fog from "@/components/Fog";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import BottomNavigation from "../components/BottomNavigation"; // app/layout.tsx или компонент TelegramProvider
@@ -43,6 +44,7 @@ export default function RootLayout({
         <ReactQueryProvider>
           {/* <ReactQueryDevtools initialIsOpen={false} /> */}
           <GlobalLoader />
+          <Fog />
           {children}
           <BottomNavigation />
         </ReactQueryProvider>

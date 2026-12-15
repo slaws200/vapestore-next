@@ -30,13 +30,13 @@ export default function BottomNavigation() {
 
     return isActive
       ? `flex-1 text-center py-2 rounded-lg ${colorMap[color]}`
-      : "flex-1 text-center py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200";
+      : "flex-1 text-center py-2 rounded-lg bg-surface-muted text-zinc-300 hover:bg-zinc-700";
   };
 
   return (
     isProductCard && (
       <div
-        className={`fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t px-2 py-2 ${
+        className={`fixed bottom-0 left-0 right-0 bg-surface shadow-lg border-t border-border px-2 py-2 ${
           !platform || platform === "web" || platform === "tdesktop"
             ? "pb-2"
             : "pb-8"

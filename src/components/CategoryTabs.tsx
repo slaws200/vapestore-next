@@ -28,14 +28,14 @@ export default function CategoryTabs({
   if (preloadedCategories.length === 0) {
     return (
       <div className={`flex justify-center items-center py-4 ${className}`}>
-        <p className="text-gray-500">Загрузка категорий...</p>
+        <p className="text-muted">Загрузка категорий...</p>
       </div>
     );
   }
 
   return (
     <div
-      className={`fixed top-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg ${className}`}
+      className={`fixed top-0 left-0 right-0 z-50 bg-surface border-t border-border shadow-lg ${className}`}
     >
       {/* Category Tabs */}
       <div className="relative">
@@ -54,7 +54,7 @@ export default function CategoryTabs({
                     ${
                       activeCategory === "all"
                         ? "bg-blue-600 text-white shadow-md"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        : "bg-surface-muted text-zinc-300 hover:bg-zinc-700"
                     }
                   `}
             >
@@ -73,7 +73,7 @@ export default function CategoryTabs({
                     ${
                       isActive
                         ? "bg-blue-600 text-white shadow-md"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        : "bg-surface-muted text-zinc-300 hover:bg-zinc-700"
                     }
                   `}
                 >

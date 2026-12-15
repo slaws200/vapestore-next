@@ -9,7 +9,7 @@ interface ProductImageProps {
 export function ProductImage({ product, className = "" }: ProductImageProps) {
   return (
     <div
-      className={`relative aspect-square bg-gray-100 rounded-lg overflow-hidden ${className}`}
+      className={`relative aspect-square bg-surface-muted rounded-lg overflow-hidden ${className}`}
     >
       <Image
         src={

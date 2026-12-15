@@ -175,7 +175,7 @@ export default function ProductListWithCategories({
             (item: Category) => item.active
           )}
         />
-        <p className="text-gray-500 text-lg">
+        <p className="text-muted text-lg">
           Нет товаров в выбранной категории
         </p>
       </div>
@@ -200,7 +200,7 @@ export default function ProductListWithCategories({
           <Link
             key={product.id}
             href={`/${product.id}`}
-            className="bg-white rounded-lg shadow-md p-2 flex flex-col hover:shadow-lg transition"
+            className="bg-surface rounded-lg shadow-md p-2 flex flex-col hover:shadow-lg transition"
             onClick={() => setIsLoading(true)}
           >
             <ProductCard product={product} />
@@ -210,7 +210,7 @@ export default function ProductListWithCategories({
 
       {loading && <Loader />}
       {!hasMore && activeCategory === "all" && (
-        <p className="text-center text-gray-300 text-xs pt-3">
+        <p className="text-center text-zinc-600 text-xs pt-3">
           Больше товаров нет
         </p>
       )}

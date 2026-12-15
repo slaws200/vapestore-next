@@ -10,7 +10,7 @@ interface ProductInfoProps {
 export function ProductInfo({ product, userData }: ProductInfoProps) {
   return (
     <div className="md:w-2/3">
-      <h3 className="text-xl font-bold text-gray-900 mb-2">{product.name}</h3>
+      <h3 className="text-xl font-bold text-foreground mb-2">{product.name}</h3>
       <span
         className={`text-sm font-medium ${
           product.available ? "text-green-600" : "text-red-600"
@@ -31,8 +31,8 @@ export function ProductInfo({ product, userData }: ProductInfoProps) {
       </div>
 
       <div className="prose max-w-none">
-        <h4 className="text-lg text-gray-700 font-semibold mb-2">Описание:</h4>
-        <p className="text-gray-700 whitespace-pre-line text-lg leading-relaxed">
+        <h4 className="text-lg text-zinc-300 font-semibold mb-2">Описание:</h4>
+        <p className="text-zinc-300 whitespace-pre-line text-lg leading-relaxed">
           {product.description}
         </p>
       </div>
